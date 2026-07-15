@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mos"
+version = "0.1.0"
+description = "Evolve — AI growth experience SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Evolve" }]
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "pgvector>=0.3.6",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "langchain>=0.3.14",
+    "langchain-openai>=0.3.0",
+    "langchain-core>=0.3.29",
+    "langgraph>=0.2.60",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "structlog>=24.4.0",
+    "httpx[socks]>=0.28.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+    "numpy>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+evolve = "main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mos", "app", "prompts"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

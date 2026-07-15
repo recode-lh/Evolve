@@ -1,0 +1,25 @@
+# Reference config shape (runtime loads from .env via pydantic-settings).
+# Keep secrets in .env; this file documents intended defaults.
+
+pg_sources:
+  host: "8.137.106.251"
+  port: 15433
+  user: "db_owner"
+  password: "${PG_PASSWORD}"
+  database: "evolve"
+  pool_size: 5
+  max_overflow: 5
+  pool_timeout: 30
+  pool_recycle: 3600
+  echo: false
+
+llm:
+  base_url: "${LLM_BASE_URL:-http://192.168.0.172:10065/v1}"
+  api_key: "${LLM_API_KEY:-openai}"
+  model: "${LLM_USE_MODEL:-qwen}"
+  temperature: "${LLM_TEMPERATURE:-0}"
+  timeout: "${LLM_TIMEOUT:-120}"
+
+embedding:
+  dim: 1536
+  model: "text-embedding-3-small"
