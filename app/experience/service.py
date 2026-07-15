@@ -63,7 +63,7 @@ class ExperienceService:
             data = ExperienceCreate(
                 occurred_at=_parse_dt(item.get("occurred_at")) or now,
                 source_type=item.get("source_type") or "chat",
-                source_id=item.get("source_id") or source_id,
+                source_id=source_id or item.get("source_id"),
                 title=item.get("title"),
                 summary=summary,
                 raw_content=item.get("raw_content") or chat_text[:2000],

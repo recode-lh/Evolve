@@ -65,12 +65,18 @@ async def init_db(settings: Settings | None = None) -> None:
     engine = get_engine(settings)
     async with engine.begin() as conn:
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-        # Rebuild experiences to match current DDL during early iteration
+        # Rebuild tables to match current DDL during early iteration
         await conn.execute(text("DROP TABLE IF EXISTS experience_relations CASCADE"))
         await conn.execute(text("DROP TABLE IF EXISTS experiences CASCADE"))
+        await conn.execute(text("DROP TABLE IF EXISTS knowledge_relation CASCADE"))
+        await conn.execute(text("DROP TABLE IF EXISTS knowledge_node CASCADE"))
         await conn.execute(text("DROP TYPE IF EXISTS experience_type CASCADE"))
         await conn.execute(text("DROP TYPE IF EXISTS relation_type CASCADE"))
+        # Ensure ORM modules are registered on Base.metadata
+        import app.models  # noqa: F401
+
         await conn.run_sync(Base.metadata.create_all)
+
 
 
 async def dispose_engine() -> None:

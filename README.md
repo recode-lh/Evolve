@@ -18,6 +18,24 @@ CREATE TABLE experiences (
     is_candidate    BOOLEAN DEFAULT TRUE,
     created_at      TIMESTAMP DEFAULT NOW()
 );
+
+CREATE TABLE knowledge_node (
+    id              BIGSERIAL PRIMARY KEY,
+    name            VARCHAR(200) NOT NULL,
+    node_role       VARCHAR(20) NOT NULL,   -- knowledge/goal/preference/decision/principle/person/project
+    description     TEXT,
+    confidence      FLOAT NOT NULL DEFAULT 1.0,
+    created_at      TIMESTAMP DEFAULT NOW(),
+    updated_at      TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE knowledge_relation (
+    id              BIGSERIAL PRIMARY KEY,
+    source_id       BIGINT NOT NULL REFERENCES knowledge_node(id) ON DELETE CASCADE,
+    target_id       BIGINT NOT NULL REFERENCES knowledge_node(id) ON DELETE CASCADE,
+    relation_type   VARCHAR(32) NOT NULL,  -- is_a/part_of/uses/depends_on/...
+    weight          FLOAT NOT NULL DEFAULT 1.0
+);
 ```
 
 ## SDK
